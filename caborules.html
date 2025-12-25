@@ -1,0 +1,1279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CABO — House Rules</title>
+  <meta name="description" content="Mobile-friendly CABO house rules with card powers and scoring." />
+  <style>
+    :root{
+      --primary-gold: #FFD700;
+      --primary-honey: #FFB300;
+      --primary-amber: #FF8F00;
+      --gold-light: #FFE082;
+      --honey-light: #FFECB3;
+      --amber-light: #FFCC80;
+      --gold-dark: #F9A825;
+      --honey-dark: #FF8F00;
+      --amber-dark: #E65100;
+      --chocolate-dark: #1A0F0A;
+      --chocolate-mid: #2C1810;
+      --chocolate-light: #3E2723;
+      --bg: #FFF8E1;
+      --card-bg: #2C1810;
+      --card-border: rgba(255,215,0,0.15);
+      --card: #2C1810;
+      --card2: #2C1810;
+      --stroke: rgba(255,215,0,0.2);
+      --text: #FFF9C4;
+      --muted: #FFECB3;
+      --muted2: #FFCC80;
+      --good: #4CAF50;
+      --warn: #FFB300;
+      --bad: #FF6B6B;
+      --accent: var(--primary-gold);
+      --accent2: var(--primary-honey);
+      --shadow: 0 10px 25px rgba(0,0,0,0.5), 0 4px 10px rgba(26,15,10,0.6);
+      --radius: 16px;
+      --radius2: 12px;
+      --max: 980px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--text);
+      background: 
+        radial-gradient(ellipse 120% 60% at top center, rgba(255,215,0,0.15) 0%, rgba(255,179,0,0.1) 30%, transparent 70%),
+        radial-gradient(ellipse at bottom right, rgba(255,179,0,0.08) 0%, transparent 50%),
+        linear-gradient(135deg, #1A0F0A 0%, #2C1810 50%, #3E2723 100%);
+      background-attachment: fixed;
+      line-height:1.45;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      position: relative;
+    }
+    body::before{
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(255,215,0,0.04) 2px,
+          rgba(255,215,0,0.04) 4px
+        );
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.3;
+    }
+    main, header{
+      position: relative;
+      z-index: 1;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+
+    .wrap{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 18px 14px 70px;
+    }
+
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(28,24,16,.98), rgba(26,15,10,.95));
+      border-bottom: 3px solid var(--primary-gold);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4), 0 4px 12px rgba(255,215,0,.2);
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 14px 14px;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      min-width: 0;
+    }
+    .logo{
+      width: 38px; height:38px; 
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary-gold), var(--primary-honey), var(--primary-amber));
+      box-shadow: 0 8px 20px rgba(255,215,0,0.4), 0 4px 10px rgba(255,179,0,0.3), inset 0 1px 0 rgba(255,255,255,.3);
+      position: relative;
+      overflow:hidden;
+      border: 2px solid rgba(255,215,0,.4);
+    }
+    .logo:before{
+      content:"♠";
+      position:absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 20px;
+      color: white;
+      font-weight: bold;
+      z-index: 2;
+      text-shadow: 0 2px 6px rgba(0,0,0,.5);
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:0;
+      background: 
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 2px,
+          rgba(255,255,255,.08) 2px,
+          rgba(255,255,255,.08) 4px
+        );
+      opacity:.8;
+    }
+    .titleblock{ min-width:0; }
+    .title{
+      font-weight: 800;
+      letter-spacing: .02em;
+      font-size: 16px;
+      margin:0;
+      line-height:1.1;
+      color: rgba(255,255,255,.98);
+      text-shadow: 0 1px 2px rgba(0,0,0,.3);
+    }
+    .subtitle{
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: rgba(255,255,255,.85);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .actions{
+      display:flex; align-items:center; gap:8px;
+    }
+    .btn{
+      border: 2px solid rgba(255,255,255,.25);
+      background: rgba(255,255,255,.12);
+      color: rgba(255,255,255,.98);
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .01em;
+      display:inline-flex; align-items:center; gap:8px;
+      cursor:pointer;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+      user-select:none;
+      backdrop-filter: blur(8px);
+      text-shadow: 0 1px 2px rgba(0,0,0,.2);
+    }
+    .btn:active{ transform: scale(.98); }
+    .btn:hover{ 
+      background: rgba(255,215,0,.15); 
+      border-color: var(--primary-gold);
+      box-shadow: 0 4px 12px rgba(255,215,0,0.3), 0 2px 6px rgba(255,179,0,0.2);
+    }
+    .btn svg{ width:16px; height:16px; opacity:.9; }
+
+    .hero{
+      padding: 24px 0 16px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    section{
+      margin-bottom: 20px;
+    }
+    section:last-of-type{
+      margin-bottom: 0;
+    }
+
+    .card{
+      background: var(--card-bg);
+      border: 2px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position: relative;
+    }
+    .card::after{
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(0,0,0,0.015) 2px,
+          rgba(0,0,0,0.015) 4px
+        );
+      pointer-events: none;
+      opacity: 0.4;
+    }
+    .card::before{
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary-gold), var(--primary-honey), var(--primary-amber));
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .card .hd{
+      padding: 18px 18px 12px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      border-bottom: 2px solid rgba(255,215,0,0.15);
+      background: linear-gradient(to bottom, rgba(255,215,0,0.08), rgba(255,215,0,0.04), transparent);
+      position: relative;
+      z-index: 2;
+    }
+    .card.toggleable .hd{
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+    .card.toggleable .hd:hover{
+      background: linear-gradient(to bottom, rgba(255,215,0,0.12), rgba(255,215,0,0.06), transparent);
+    }
+    .card.toggleable .hd:focus{
+      outline: 2px solid var(--primary-gold);
+      outline-offset: -2px;
+    }
+    .hd-content{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+    .toggle-btn{
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      background: rgba(255,215,0,0.12);
+      border: 1px solid rgba(255,215,0,0.25);
+      transition: transform 0.3s ease, background 0.2s ease, border-color 0.2s ease;
+      flex-shrink: 0;
+      margin-top: -2px;
+    }
+    .card.toggleable .hd:hover .toggle-btn{
+      background: rgba(255,215,0,0.18);
+      border-color: rgba(255,215,0,0.35);
+    }
+    .toggle-btn svg{
+      width: 14px;
+      height: 14px;
+      stroke: #F1F5F9;
+      stroke-width: 2.5;
+      transition: transform 0.3s ease;
+    }
+    .card.collapsed .toggle-btn svg{
+      transform: rotate(-90deg);
+    }
+    .card.toggleable .bd{
+      transition: max-height 0.3s ease, opacity 0.3s ease, padding-top 0.3s ease, padding-bottom 0.3s ease;
+      overflow: hidden;
+      max-height: 1000px;
+    }
+    .card.collapsed .bd{
+      max-height: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      opacity: 0;
+      margin: 0;
+    }
+
+    .card h2{
+      margin:0;
+      font-size: 16px;
+      letter-spacing: .02em;
+      font-weight: 900;
+      color: #F1F5F9;
+      text-transform: uppercase;
+      font-size: 15px;
+    }
+
+    .pill{
+      font-family: var(--mono);
+      font-size: 10px;
+      background: linear-gradient(135deg, var(--primary-gold), var(--primary-honey), var(--primary-amber));
+      color: #3E2723;
+      border: none;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-weight: 700;
+      letter-spacing: .05em;
+      box-shadow: 0 4px 12px rgba(255,215,0,0.3), 0 2px 6px rgba(255,179,0,0.2);
+      text-shadow: 0 1px 2px rgba(255,255,255,.3);
+    }
+
+    .card .bd{
+      padding: 16px 18px 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      background: var(--card-bg);
+      position: relative;
+      z-index: 2;
+    }
+    .card .bd b{
+      color: var(--text);
+    }
+
+    .list{
+      margin: 0;
+      padding: 0;
+      list-style:none;
+      display:grid;
+      gap: 12px;
+    }
+    .li{
+      display:flex; gap:14px; align-items:flex-start;
+      padding: 14px;
+      border-radius: var(--radius2);
+      background: rgba(255,215,0,0.06);
+      border: 1.5px solid rgba(255,215,0,0.2);
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .li:hover{
+      background: rgba(255,215,0,0.1);
+      border-color: rgba(255,215,0,0.3);
+      transform: translateY(-1px);
+    }
+    .dot{
+      width: 8px; height:8px; border-radius: 99px;
+      margin-top: 6px;
+      background: linear-gradient(135deg, var(--primary-gold), var(--primary-honey), var(--primary-amber));
+      flex: 0 0 auto;
+      box-shadow: 0 0 0 3px rgba(255,215,0,.3);
+    }
+    .li b{ 
+      color: var(--text); 
+      font-weight: 700;
+    }
+
+    .tables{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .tablewrap{
+      border-radius: var(--radius2);
+      border: 1.5px solid rgba(255,215,0,0.2);
+      background: rgba(255,215,0,0.04);
+      margin-top: 4px;
+    }
+
+    table{
+      width:100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th,td{
+      padding: 12px 10px;
+      border-bottom: 1px solid rgba(255,215,0,.15);
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+    th:first-child, td:first-child{
+      padding-left: 14px;
+      width: 1%;
+      white-space: nowrap;
+    }
+    th:nth-child(2), td:nth-child(2){
+      width: auto;
+      min-width: 0;
+    }
+    th:last-child, td:last-child{
+      padding-right: 14px;
+      width: auto;
+      min-width: 0;
+    }
+    th{
+      text-align:left;
+      color: var(--text);
+      font-size: 11px;
+      letter-spacing:.08em;
+      text-transform: uppercase;
+      background: linear-gradient(to bottom, rgba(255,215,0,0.15), rgba(255,215,0,0.1));
+      font-weight: 700;
+      white-space: nowrap;
+      border-bottom: 2px solid rgba(255,215,0,0.3);
+    }
+    td{ 
+      color: var(--muted); 
+      line-height: 1.5;
+    }
+    tr:last-child td{ border-bottom:none; }
+    tr:hover td{
+      background: rgba(255,215,0,0.06);
+    }
+    .mono{ 
+      font-family: var(--mono); 
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    
+    /* Make tables more compact on mobile */
+    @media (max-width: 600px){
+      th, td{
+        padding: 10px 6px;
+        font-size: 13px;
+      }
+      th:first-child, td:first-child{
+        padding-left: 12px;
+      }
+      th:last-child, td:last-child{
+        padding-right: 12px;
+      }
+      .tag{
+        font-size: 11px;
+        padding: 4px 8px;
+      }
+      .mono{
+        font-size: 12px;
+      }
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255,215,0,.3);
+      background: rgba(26,15,10,.7);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 2px 4px rgba(0,0,0,.4), 0 0 2px rgba(255,215,0,.2);
+    }
+    .tag .swatch{
+      width: 8px; height: 8px; border-radius: 99px;
+      background: var(--muted);
+    }
+    .tag.good .swatch{ background: var(--good); }
+    .tag.warn .swatch{ background: var(--warn); }
+    .tag.bad .swatch{ background: var(--bad); }
+
+    .steps{
+      counter-reset: step;
+      display:grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style:none;
+    }
+    .step{
+      counter-increment: step;
+      display:flex;
+      gap: 16px;
+      padding: 16px;
+      border-radius: var(--radius2);
+      background: rgba(255,215,0,0.06);
+      border: 1.5px solid rgba(255,215,0,0.2);
+      color: var(--muted);
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .step:hover{
+      background: rgba(255,215,0,0.1);
+      border-color: rgba(255,215,0,0.3);
+      transform: translateX(2px);
+    }
+    .step:before{
+      content: counter(step);
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight: 900;
+      font-size: 13px;
+      color: #3E2723;
+      background: linear-gradient(135deg, var(--primary-gold), var(--primary-honey), var(--primary-amber));
+      flex: 0 0 auto;
+      box-shadow: 0 4px 12px rgba(255,215,0,0.3), 0 2px 6px rgba(255,179,0,0.2);
+      border: 1px solid rgba(255,255,255,.4);
+      text-shadow: 0 1px 2px rgba(255,255,255,.3);
+    }
+    .step b{ 
+      color: var(--text); 
+      font-weight: 700;
+    }
+
+    .callout{
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius2);
+      border: 2px dashed rgba(255,215,0,.4);
+      background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(255,215,0,0.08), rgba(255,215,0,0.06));
+      color: var(--muted);
+      line-height: 1.6;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,215,0,.1);
+    }
+    .callout b{
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .honey-btn-wrapper{
+      display: flex;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .honey-btn-3d{
+      width: 100%;
+      max-width: 100%;
+      padding: 14px 20px;
+      margin: 16px 0;
+      position: relative;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: var(--sans);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #3E2723;
+      background: linear-gradient(135deg, #FFD700 0%, #FFB300 30%, #FF8F00 60%, #F9A825 100%);
+      box-shadow: 
+        0 6px 0 #B8860B,
+        0 10px 16px rgba(0,0,0,0.4),
+        0 4px 8px rgba(255,215,0,0.3),
+        inset 0 2px 0 rgba(255,255,255,0.4),
+        inset 0 -2px 0 rgba(0,0,0,0.2);
+      transform: translateY(0);
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .honey-btn-3d::before{
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255,255,255,0.3) 50%, 
+        transparent
+      );
+      transition: left 0.5s ease;
+    }
+
+    .honey-btn-3d:hover::before{
+      left: 100%;
+    }
+
+    .honey-btn-3d:hover{
+      transform: translateY(-2px);
+      box-shadow: 
+        0 8px 0 #B8860B,
+        0 12px 20px rgba(0,0,0,0.5),
+        0 6px 12px rgba(255,215,0,0.4),
+        inset 0 2px 0 rgba(255,255,255,0.5),
+        inset 0 -2px 0 rgba(0,0,0,0.2);
+    }
+
+    .honey-btn-3d:active{
+      transform: translateY(4px);
+      box-shadow: 
+        0 2px 0 #B8860B,
+        0 4px 8px rgba(0,0,0,0.3),
+        0 2px 4px rgba(255,215,0,0.2),
+        inset 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .honey-btn-text{
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+      display: block;
+    }
+
+    .honey-btn-shine{
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(
+        circle at center,
+        rgba(255,255,255,0.3) 0%,
+        rgba(255,255,255,0.1) 30%,
+        transparent 70%
+      );
+      opacity: 0.6;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .footer{
+      margin-top: 16px;
+      color: rgba(255,255,255,.6);
+      font-size: 12px;
+      text-align:center;
+      opacity: .9;
+      text-shadow: 0 1px 2px rgba(0,0,0,.2);
+    }
+
+    /* Desktop enhancements */
+    @media (min-width: 900px){
+      .wrap{ padding: 32px 24px 90px; }
+      .hero{ padding: 28px 0 20px; }
+      .grid{ grid-template-columns: 1fr 1fr; align-items:start; gap: 20px; }
+      .tables{ grid-template-columns: 1fr 1fr; gap: 20px; }
+      .title{ font-size: 18px; }
+      .subtitle{ font-size: 13px; }
+      .card h2{ font-size: 17px; }
+      section{ margin-bottom: 24px; }
+    }
+
+    /* Print */
+    @media print{
+      body::before{ display: none; }
+      header{ position: static; background: #fff; color:#000; border-bottom: 2px solid var(--primary-gold); }
+      body{ background:#fff; color:#000; }
+      .card{ box-shadow:none; background:#fff; border: 2px solid #ddd; }
+      .card::before{ display: none; }
+      .btn{ display:none; }
+      .subtitle{ color:#666; }
+      .bd{ color:#333 !important; }
+      td,th{ color:#333; }
+      .wrap{ padding: 0; }
+      .logo{ background: linear-gradient(135deg, var(--primary-gold), var(--primary-honey), var(--primary-amber)); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="titleblock">
+          <p class="title">CABO — House Rules</p>
+          <p class="subtitle">4-card version • powers on 9/10/J/Q • red king = −2</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="copyBtn" type="button" title="Copy rules link">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 9h10v10H9V9Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          Copy
+        </button>
+        <button class="btn" onclick="window.print()" type="button" title="Print">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 8V4h10v4" stroke="currentColor" stroke-width="2"/>
+            <path d="M7 16h10v4H7v-4Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M6 12H4a2 2 0 0 0-2 2v2h5" stroke="currentColor" stroke-width="2"/>
+            <path d="M18 12h2a2 2 0 0 1 2 2v2h-5" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          Print
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="grid">
+        <div class="card toggleable" id="objectiveCard">
+          <div class="hd" onclick="toggleObjective()" role="button" tabindex="0" aria-expanded="true" aria-controls="objectiveContent">
+            <div class="hd-content">
+              <h2>Objective</h2>
+              <span class="pill">lowest total wins</span>
+            </div>
+            <div class="toggle-btn" aria-label="Toggle Objective section">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="bd" id="objectiveContent">
+            Finish the round with the <b>lowest score</b> from your <b>four face-down cards</b>.
+            Use memory + powers to reduce your total, then call <b>Cabo</b> when you think you're winning.
+            <div class="honey-btn-wrapper">
+              <a href="game.html" class="honey-btn-3d" style="text-decoration: none; display: block;">
+                <span class="honey-btn-text">Play Game</span>
+                <span class="honey-btn-shine"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card toggleable" id="quickStartCard">
+          <div class="hd" onclick="toggleQuickStart()" role="button" tabindex="0" aria-expanded="true" aria-controls="quickStartContent">
+            <div class="hd-content">
+              <h2>Quick Start</h2>
+              <span class="pill">1 min</span>
+            </div>
+            <div class="toggle-btn" aria-label="Toggle Quick Start section">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="bd" id="quickStartContent">
+            <ul class="list">
+              <li class="li"><span class="dot"></span><div><b>Deal 4</b> face-down to each player (2×2).</div></li>
+              <li class="li"><span class="dot"></span><div><b>Peek 2</b> of your cards once, then flip back.</div></li>
+              <li class="li"><span class="dot"></span><div>Make a <b>draw pile</b> + start a <b>discard pile</b> with 1 face-up card.</div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tables">
+      <div class="card toggleable" id="cardValuesCard">
+        <div class="hd" onclick="toggleCardValues()" role="button" tabindex="0" aria-expanded="true" aria-controls="cardValuesContent">
+          <div class="hd-content">
+            <h2>Card Values</h2>
+            <span class="pill">scoring</span>
+          </div>
+          <div class="toggle-btn" aria-label="Toggle Card Values section">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="bd" id="cardValuesContent">
+          <div class="tablewrap" role="region" aria-label="Card values table" tabindex="0">
+            <table>
+              <thead>
+                <tr><th>Card</th><th>Value</th><th>Notes</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">A</td>
+                  <td><span class="tag good"><span class="swatch"></span>1</span></td>
+                  <td>Low is good.</td>
+                </tr>
+                <tr>
+                  <td class="mono">2–10</td>
+                  <td><span class="tag warn"><span class="swatch"></span>Face value</span></td>
+                  <td>2 = 2, 10 = 10.</td>
+                </tr>
+                <tr>
+                  <td class="mono">J</td>
+                  <td><span class="tag bad"><span class="swatch"></span>11</span></td>
+                  <td>Has a power (see below).</td>
+                </tr>
+                <tr>
+                  <td class="mono">Q</td>
+                  <td><span class="tag bad"><span class="swatch"></span>12</span></td>
+                  <td>Has a power (see below).</td>
+                </tr>
+                <tr>
+                  <td class="mono">K (black ♠♣)</td>
+                  <td><span class="tag bad"><span class="swatch"></span>13</span></td>
+                  <td>High card. No special power.</td>
+                </tr>
+                <tr>
+                  <td class="mono">K (red ♥♦)</td>
+                  <td><span class="tag good"><span class="swatch"></span>−2</span></td>
+                  <td>Best card in the deck.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <b>Tip:</b> Keep totals low — especially protect any <b>red king (−2)</b> from blind swaps.
+          </div>
+        </div>
+      </div>
+
+      <div class="card toggleable" id="cardPowersCard">
+        <div class="hd" onclick="toggleCardPowers()" role="button" tabindex="0" aria-expanded="true" aria-controls="cardPowersContent">
+          <div class="hd-content">
+            <h2>Card Powers</h2>
+            <span class="pill">actions</span>
+          </div>
+          <div class="toggle-btn" aria-label="Toggle Card Powers section">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="bd" id="cardPowersContent">
+          <div class="tablewrap" role="region" aria-label="Card powers table" tabindex="0">
+            <table>
+              <thead>
+                <tr><th>Card</th><th>Power</th><th>How it works</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">9</td>
+                  <td><b>Peek your own</b></td>
+                  <td>Look at <b>one</b> of your face-down cards.</td>
+                </tr>
+                <tr>
+                  <td class="mono">10</td>
+                  <td><b>Peek someone else</b></td>
+                  <td>Look at <b>one</b> face-down card of any other player.</td>
+                </tr>
+                <tr>
+                  <td class="mono">J (11)</td>
+                  <td><b>Blind swap</b></td>
+                  <td>Swap <b>any two</b> face-down cards without looking.</td>
+                </tr>
+                <tr>
+                  <td class="mono">Q (12)</td>
+                  <td><b>Look &amp; swap</b></td>
+                  <td>Look at <b>one</b> card, then swap with any other.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            Powers trigger when you <b>draw</b> the card (from the draw pile or discard pile), before you choose to swap or discard it.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card toggleable" id="turnRulesCard">
+        <div class="hd" onclick="toggleTurnRules()" role="button" tabindex="0" aria-expanded="true" aria-controls="turnRulesContent">
+          <div class="hd-content">
+            <h2>Turn Rules</h2>
+            <span class="pill">every turn</span>
+          </div>
+          <div class="toggle-btn" aria-label="Toggle Turn Rules section">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="bd" id="turnRulesContent">
+          <ol class="steps">
+            <li class="step"><div><b>Draw 1 card</b> from the draw pile or the discard pile.</div></li>
+            <li class="step"><div><b>Use the power</b> (if the drawn card is 9/10/J/Q). Powers are optional.</div></li>
+            <li class="step"><div><b>Swap or discard</b>: either replace one of your 4 face-down cards with the drawn card (discard the replaced card), or discard the drawn card immediately.</div></li>
+          </ol>
+
+          <div class="callout">
+            If you swap: the replaced card goes face-up on the discard pile and becomes available to everyone.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card toggleable" id="jumpInCard">
+        <div class="hd" onclick="toggleJumpIn()" role="button" tabindex="0" aria-expanded="true" aria-controls="jumpInContent">
+          <div class="hd-content">
+            <h2>Jump In</h2>
+            <span class="pill">fast action</span>
+          </div>
+          <div class="toggle-btn" aria-label="Toggle Jump In section">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="bd" id="jumpInContent">
+          <ul class="list">
+            <li class="li"><span class="dot"></span><div><b>Your own card:</b> If you know one of your face-down cards and see it in the discard pile, you can <b>jump in</b> and discard it immediately. This removes it from your total.</div></li>
+            <li class="li"><span class="dot"></span><div><b>Another player's card:</b> If you know one of another player's face-down cards and see it in the discard pile, you can <b>jump in</b> to discard it. That player gets that card replaced with a <b>random card from the draw pile</b> plus <b>1 penalty card</b> (face-up, added to their hand).</div></li>
+            <li class="li"><span class="dot"></span><div>Jump ins can happen <b>at any time</b> during the game, even when it's not your turn.</div></li>
+            <li class="li"><span class="dot"></span><div>You must <b>act quickly</b> — if someone else discards the card first, you miss your chance.</div></li>
+          </ul>
+
+          <div class="callout">
+            <b>Strategy:</b> Pay attention to the discard pile! Jump ins can dramatically change the game, especially when targeting high-value cards.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card toggleable" id="callingCaboCard">
+        <div class="hd" onclick="toggleCallingCabo()" role="button" tabindex="0" aria-expanded="true" aria-controls="callingCaboContent">
+          <div class="hd-content">
+            <h2>Calling "Cabo"</h2>
+            <span class="pill">end the round</span>
+          </div>
+          <div class="toggle-btn" aria-label="Toggle Calling Cabo section">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="bd" id="callingCaboContent">
+          <ul class="list">
+            <li class="li"><span class="dot"></span><div>You may call <b>Cabo</b> at the <b>start of your turn</b> (before drawing).</div></li>
+            <li class="li"><span class="dot"></span><div>After Cabo is called, <b>everyone else gets one final turn</b>.</div></li>
+            <li class="li"><span class="dot"></span><div>Then all players <b>reveal</b> their cards and <b>score</b> totals.</div></li>
+            <li class="li"><span class="dot"></span><div>If the Cabo caller <b>does not</b> have the lowest score, they take the agreed <b>penalty</b> (set this before playing).</div></li>
+          </ul>
+
+          <div class="callout">
+            House decision: pick a penalty (common choices: <b>+10</b> or <b>+20</b>) and keep it consistent.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card toggleable" id="endOfRoundCard">
+        <div class="hd" onclick="toggleEndOfRound()" role="button" tabindex="0" aria-expanded="true" aria-controls="endOfRoundContent">
+          <div class="hd-content">
+            <h2>End of Round</h2>
+            <span class="pill">reveal + score</span>
+          </div>
+          <div class="toggle-btn" aria-label="Toggle End of Round section">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="bd" id="endOfRoundContent">
+          <ul class="list">
+            <li class="li"><span class="dot"></span><div>Reveal all cards.</div></li>
+            <li class="li"><span class="dot"></span><div>Add up values using the <b>Card Values</b> table.</div></li>
+            <li class="li"><span class="dot"></span><div>Lowest score wins the round.</div></li>
+            <li class="li"><span class="dot"></span><div>Play multiple rounds to a target total score if you want a longer game.</div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      Built for phone screens • tap-to-scroll tables • print-friendly
+    </div>
+  </main>
+
+  <script>
+    // Copy current page URL (or fallback text) to clipboard
+    const copyBtn = document.getElementById('copyBtn');
+    copyBtn?.addEventListener('click', async () => {
+      const text = window.location.href || "CABO — House Rules";
+      try{
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = "Copied";
+        setTimeout(()=> copyBtn.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 9h10v10H9V9Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          Copy`, 1400);
+      }catch(e){
+        // If clipboard blocked, select and copy via prompt
+        window.prompt("Copy this link:", text);
+      }
+    });
+
+    // Toggle Quick Start section
+    function toggleQuickStart() {
+      const card = document.getElementById('quickStartCard');
+      const header = card?.querySelector('.hd');
+      if (card && header) {
+        const isCollapsed = card.classList.contains('collapsed');
+        card.classList.toggle('collapsed');
+        
+        // Update aria-expanded attribute
+        header.setAttribute('aria-expanded', isCollapsed ? 'true' : 'false');
+        
+        // Save state to localStorage
+        const newState = card.classList.contains('collapsed');
+        localStorage.setItem('quickStartCollapsed', newState ? 'true' : 'false');
+      }
+    }
+
+    // Toggle Objective section
+    function toggleObjective() {
+      const card = document.getElementById('objectiveCard');
+      const header = card?.querySelector('.hd');
+      if (card && header) {
+        const isCollapsed = card.classList.contains('collapsed');
+        card.classList.toggle('collapsed');
+        
+        // Update aria-expanded attribute
+        header.setAttribute('aria-expanded', isCollapsed ? 'true' : 'false');
+        
+        // Save state to localStorage
+        const newState = card.classList.contains('collapsed');
+        localStorage.setItem('objectiveCollapsed', newState ? 'true' : 'false');
+      }
+    }
+
+    // Restore Quick Start state from localStorage on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      const card = document.getElementById('quickStartCard');
+      const header = card?.querySelector('.hd');
+      if (card && header) {
+        const savedState = localStorage.getItem('quickStartCollapsed');
+        if (savedState === 'true') {
+          card.classList.add('collapsed');
+          header.setAttribute('aria-expanded', 'false');
+        } else {
+          header.setAttribute('aria-expanded', 'true');
+        }
+      }
+    });
+
+    // Restore Objective state from localStorage on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      const card = document.getElementById('objectiveCard');
+      const header = card?.querySelector('.hd');
+      if (card && header) {
+        const savedState = localStorage.getItem('objectiveCollapsed');
+        if (savedState === 'true') {
+          card.classList.add('collapsed');
+          header.setAttribute('aria-expanded', 'false');
+        } else {
+          header.setAttribute('aria-expanded', 'true');
+        }
+      }
+    });
+
+    // Toggle Card Values section
+    function toggleCardValues() {
+      const card = document.getElementById('cardValuesCard');
+      const header = card?.querySelector('.hd');
+      if (card && header) {
+        const isCollapsed = card.classList.contains('collapsed');
+        card.classList.toggle('collapsed');
+        header.setAttribute('aria-expanded', isCollapsed ? 'true' : 'false');
+        const newState = card.classList.contains('collapsed');
+        localStorage.setItem('cardValuesCollapsed', newState ? 'true' : 'false');
+      }
+    }
+
+    // Toggle Card Powers section
+    function toggleCardPowers() {
+      const card = document.getElementById('cardPowersCard');
+      const header = card?.querySelector('.hd');
+      if (card && header) {
+        const isCollapsed = card.classList.contains('collapsed');
+        card.classList.toggle('collapsed');
+        header.setAttribute('aria-expanded', isCollapsed ? 'true' : 'false');
+        const newState = card.classList.contains('collapsed');
+        localStorage.setItem('cardPowersCollapsed', newState ? 'true' : 'false');
+      }
+    }
+
+    // Toggle Turn Rules section
+    function toggleTurnRules() {
+      const card = document.getElementById('turnRulesCard');
+      const header = card?.querySelector('.hd');
+      if (card && header) {
+        const isCollapsed = card.classList.contains('collapsed');
+        card.classList.toggle('collapsed');
+        header.setAttribute('aria-expanded', isCollapsed ? 'true' : 'false');
+        const newState = card.classList.contains('collapsed');
+        localStorage.setItem('turnRulesCollapsed', newState ? 'true' : 'false');
+      }
+    }
+
+    // Toggle Jump In section
+    function toggleJumpIn() {
+      const card = document.getElementById('jumpInCard');
+      const header = card?.querySelector('.hd');
+      if (card && header) {
+        const isCollapsed = card.classList.contains('collapsed');
+        card.classList.toggle('collapsed');
+        header.setAttribute('aria-expanded', isCollapsed ? 'true' : 'false');
+        const newState = card.classList.contains('collapsed');
+        localStorage.setItem('jumpInCollapsed', newState ? 'true' : 'false');
+      }
+    }
+
+    // Toggle Calling Cabo section
+    function toggleCallingCabo() {
+      const card = document.getElementById('callingCaboCard');
+      const header = card?.querySelector('.hd');
+      if (card && header) {
+        const isCollapsed = card.classList.contains('collapsed');
+        card.classList.toggle('collapsed');
+        header.setAttribute('aria-expanded', isCollapsed ? 'true' : 'false');
+        const newState = card.classList.contains('collapsed');
+        localStorage.setItem('callingCaboCollapsed', newState ? 'true' : 'false');
+      }
+    }
+
+    // Toggle End of Round section
+    function toggleEndOfRound() {
+      const card = document.getElementById('endOfRoundCard');
+      const header = card?.querySelector('.hd');
+      if (card && header) {
+        const isCollapsed = card.classList.contains('collapsed');
+        card.classList.toggle('collapsed');
+        header.setAttribute('aria-expanded', isCollapsed ? 'true' : 'false');
+        const newState = card.classList.contains('collapsed');
+        localStorage.setItem('endOfRoundCollapsed', newState ? 'true' : 'false');
+      }
+    }
+
+    // Restore Card Values state from localStorage on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      const card = document.getElementById('cardValuesCard');
+      const header = card?.querySelector('.hd');
+      if (card && header) {
+        const savedState = localStorage.getItem('cardValuesCollapsed');
+        if (savedState === 'true') {
+          card.classList.add('collapsed');
+          header.setAttribute('aria-expanded', 'false');
+        } else {
+          header.setAttribute('aria-expanded', 'true');
+        }
+      }
+    });
+
+    // Restore Card Powers state from localStorage on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      const card = document.getElementById('cardPowersCard');
+      const header = card?.querySelector('.hd');
+      if (card && header) {
+        const savedState = localStorage.getItem('cardPowersCollapsed');
+        if (savedState === 'true') {
+          card.classList.add('collapsed');
+          header.setAttribute('aria-expanded', 'false');
+        } else {
+          header.setAttribute('aria-expanded', 'true');
+        }
+      }
+    });
+
+    // Restore Turn Rules state from localStorage on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      const card = document.getElementById('turnRulesCard');
+      const header = card?.querySelector('.hd');
+      if (card && header) {
+        const savedState = localStorage.getItem('turnRulesCollapsed');
+        if (savedState === 'true') {
+          card.classList.add('collapsed');
+          header.setAttribute('aria-expanded', 'false');
+        } else {
+          header.setAttribute('aria-expanded', 'true');
+        }
+      }
+    });
+
+    // Restore Jump In state from localStorage on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      const card = document.getElementById('jumpInCard');
+      const header = card?.querySelector('.hd');
+      if (card && header) {
+        const savedState = localStorage.getItem('jumpInCollapsed');
+        if (savedState === 'true') {
+          card.classList.add('collapsed');
+          header.setAttribute('aria-expanded', 'false');
+        } else {
+          header.setAttribute('aria-expanded', 'true');
+        }
+      }
+    });
+
+    // Restore Calling Cabo state from localStorage on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      const card = document.getElementById('callingCaboCard');
+      const header = card?.querySelector('.hd');
+      if (card && header) {
+        const savedState = localStorage.getItem('callingCaboCollapsed');
+        if (savedState === 'true') {
+          card.classList.add('collapsed');
+          header.setAttribute('aria-expanded', 'false');
+        } else {
+          header.setAttribute('aria-expanded', 'true');
+        }
+      }
+    });
+
+    // Restore End of Round state from localStorage on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      const card = document.getElementById('endOfRoundCard');
+      const header = card?.querySelector('.hd');
+      if (card && header) {
+        const savedState = localStorage.getItem('endOfRoundCollapsed');
+        if (savedState === 'true') {
+          card.classList.add('collapsed');
+          header.setAttribute('aria-expanded', 'false');
+        } else {
+          header.setAttribute('aria-expanded', 'true');
+        }
+      }
+    });
+
+    // Add keyboard support for all toggles
+    document.addEventListener('DOMContentLoaded', () => {
+      const sections = [
+        { id: 'quickStartCard', toggle: toggleQuickStart },
+        { id: 'objectiveCard', toggle: toggleObjective },
+        { id: 'cardValuesCard', toggle: toggleCardValues },
+        { id: 'cardPowersCard', toggle: toggleCardPowers },
+        { id: 'turnRulesCard', toggle: toggleTurnRules },
+        { id: 'jumpInCard', toggle: toggleJumpIn },
+        { id: 'callingCaboCard', toggle: toggleCallingCabo },
+        { id: 'endOfRoundCard', toggle: toggleEndOfRound }
+      ];
+
+      sections.forEach(({ id, toggle }) => {
+        const header = document.querySelector(`#${id} .hd`);
+        if (header) {
+          header.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggle();
+            }
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+

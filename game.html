@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CABO — Play Game</title>
+  <meta name="description" content="Play CABO card game online." />
+  <style>
+    :root{
+      --primary-gold: #FFD700;
+      --primary-honey: #FFB300;
+      --primary-amber: #FF8F00;
+      --gold-light: #FFE082;
+      --honey-light: #FFECB3;
+      --amber-light: #FFCC80;
+      --gold-dark: #F9A825;
+      --honey-dark: #FF8F00;
+      --amber-dark: #E65100;
+      --chocolate-dark: #1A0F0A;
+      --chocolate-mid: #2C1810;
+      --chocolate-light: #3E2723;
+      --bg: #FFF8E1;
+      --card-bg: #2C1810;
+      --card-border: rgba(255,215,0,0.15);
+      --card: #2C1810;
+      --card2: #2C1810;
+      --stroke: rgba(255,215,0,0.2);
+      --text: #FFF9C4;
+      --muted: #FFECB3;
+      --muted2: #FFCC80;
+      --good: #4CAF50;
+      --warn: #FFB300;
+      --bad: #FF6B6B;
+      --accent: var(--primary-gold);
+      --accent2: var(--primary-honey);
+      --shadow: 0 10px 25px rgba(0,0,0,0.5), 0 4px 10px rgba(26,15,10,0.6);
+      --radius: 16px;
+      --radius2: 12px;
+      --max: 980px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--text);
+      background: 
+        radial-gradient(ellipse 120% 60% at top center, rgba(255,215,0,0.15) 0%, rgba(255,179,0,0.1) 30%, transparent 70%),
+        radial-gradient(ellipse at bottom right, rgba(255,179,0,0.08) 0%, transparent 50%),
+        linear-gradient(135deg, #1A0F0A 0%, #2C1810 50%, #3E2723 100%);
+      background-attachment: fixed;
+      line-height:1.45;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      position: relative;
+    }
+    body::before{
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(255,215,0,0.04) 2px,
+          rgba(255,215,0,0.04) 4px
+        );
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.3;
+    }
+    main, header{
+      position: relative;
+      z-index: 1;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+
+    .wrap{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 18px 14px 70px;
+    }
+
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(28,24,16,.98), rgba(26,15,10,.95));
+      border-bottom: 2px solid var(--primary-gold);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3), 0 2px 6px rgba(255,215,0,.15);
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 8px;
+      padding: 8px 16px;
+      width: 100%;
+    }
+
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+    .logo{
+      width: 28px; height:28px; 
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary-gold), var(--primary-honey), var(--primary-amber));
+      box-shadow: 0 4px 12px rgba(255,215,0,0.3), 0 2px 6px rgba(255,179,0,0.2), inset 0 1px 0 rgba(255,255,255,.3);
+      position: relative;
+      overflow:hidden;
+      border: 1.5px solid rgba(255,215,0,.4);
+    }
+    .logo:before{
+      content:"♠";
+      position:absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 14px;
+      color: white;
+      font-weight: bold;
+      z-index: 2;
+      text-shadow: 0 2px 6px rgba(0,0,0,.5);
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:0;
+      background: 
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 2px,
+          rgba(255,255,255,.08) 2px,
+          rgba(255,255,255,.08) 4px
+        );
+      opacity:.8;
+    }
+    .titleblock{ min-width:0; }
+    .title{
+      font-weight: 800;
+      letter-spacing: .02em;
+      font-size: 13px;
+      margin:0;
+      line-height:1.1;
+      color: rgba(255,255,255,.98);
+      text-shadow: 0 1px 2px rgba(0,0,0,.3);
+    }
+    .subtitle{
+      margin: 2px 0 0;
+      font-size: 10px;
+      color: rgba(255,255,255,.85);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .actions{
+      display:flex; align-items:center; gap:8px;
+      flex-shrink: 0;
+    }
+    .btn{
+      border: 1.5px solid rgba(255,255,255,.25);
+      background: rgba(255,255,255,.12);
+      color: rgba(255,255,255,.98);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .01em;
+      display:inline-flex; align-items:center; gap:6px;
+      cursor:pointer;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+      user-select:none;
+      backdrop-filter: blur(8px);
+      text-shadow: 0 1px 2px rgba(0,0,0,.2);
+    }
+    .btn:active{ transform: scale(.98); }
+    .btn:hover{ 
+      background: rgba(255,215,0,.15); 
+      border-color: var(--primary-gold);
+      box-shadow: 0 4px 12px rgba(255,215,0,0.3), 0 2px 6px rgba(255,179,0,0.2);
+    }
+    .btn svg{ width:14px; height:14px; opacity:.9; }
+
+    /* Game overlay styles */
+    .game-overlay{
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(26,15,10,0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      padding-top: 80px;
+    }
+
+    .game-container{
+      width: 100%;
+      max-width: 1800px;
+      height: 100%;
+      max-height: calc(92vh - 100px);
+      background: transparent;
+      position: relative;
+      overflow: visible;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 0 auto;
+    }
+
+
+    .game-header{
+      padding: 10px 16px;
+      background: var(--card-bg);
+      border: 2px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+    }
+
+    .game-title{
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: .02em;
+      color: var(--text);
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .close-btn{
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      background: rgba(255,215,0,0.12);
+      border: 1.5px solid rgba(255,215,0,0.25);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--text);
+    }
+
+    .close-btn:hover{
+      background: rgba(255,215,0,0.2);
+      border-color: rgba(255,215,0,0.4);
+      transform: scale(1.05);
+    }
+
+    .close-btn svg{
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+    }
+
+    .game-area-container{
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      background: var(--card-bg);
+      border: 3px solid var(--primary-gold);
+      border-radius: var(--radius);
+      box-shadow: 
+        0 20px 40px rgba(0,0,0,0.6),
+        0 8px 16px rgba(255,215,0,0.3),
+        inset 0 1px 0 rgba(255,215,0,0.2);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+
+    .game-area-container::after{
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(0,0,0,0.015) 2px,
+          rgba(0,0,0,0.015) 4px
+        );
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    .game-content{
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .game-placeholder{
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 20px;
+    }
+
+    .game-placeholder h2{
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 16px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .game-placeholder p{
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .game-placeholder-icon{
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 24px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(255,179,0,0.1));
+      border: 2px dashed rgba(255,215,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+
+    /* Desktop enhancements */
+    @media (min-width: 900px){
+      .wrap{ padding: 32px 24px 90px; }
+      .title{ font-size: 14px; }
+      .subtitle{ font-size: 11px; }
+      .topbar{
+        padding: 10px 24px;
+      }
+      .game-overlay{
+        padding-top: 90px;
+      }
+      .game-container{
+        max-height: calc(88vh - 110px);
+        max-width: 2000px;
+      }
+      .game-content{
+        padding: 48px;
+      }
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 600px){
+      .game-overlay{
+        padding: 0;
+        padding-top: 60px;
+      }
+      .game-container{
+        max-height: calc(100vh - 70px);
+        height: calc(100vh - 70px);
+      }
+      .game-header{
+        padding: 10px 14px;
+        border-radius: 0;
+      }
+      .game-title{
+        font-size: 13px;
+      }
+      .game-area-container{
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+      }
+      .game-content{
+        padding: 24px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="titleblock">
+          <p class="title">CABO — Play Game</p>
+          <p class="subtitle">Game in progress</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a href="caborules.html" class="btn" title="Back to rules">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Rules
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="game-overlay">
+      <div class="game-container">
+        <div class="game-area-container">
+          <div class="game-content">
+            <div class="game-placeholder">
+              <div class="game-placeholder-icon">🎴</div>
+              <h2>Game Area</h2>
+              <p>This is where the game will be played. The game logic and UI will be implemented here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
+
